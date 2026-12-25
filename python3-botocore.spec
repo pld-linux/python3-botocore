@@ -7,17 +7,17 @@
 Summary:	Low-level, data-driven core of boto 3
 Summary(pl.UTF-8):	Niskopoziomowy, oparty na danych rdzeń boto 3
 Name:		python3-botocore
-Version:	1.44.1
-Release:	2
+Version:	1.45.8
+Release:	1
 License:	Apache v2.0
 Group:		Libraries/Python
 #Source0Download: https://pypi.org/simple/botocore/
 Source0:	https://files.pythonhosted.org/packages/source/b/botocore/botocore-%{version}.tar.gz
-# Source0-md5:	35036d5eb2ee127991f3d596c7bb85d4
+# Source0-md5:	905a2e2b70dc85fc7addd8db14a5024f
 Patch0:		botocore-sphinx-admonition.patch
 URL:		https://pypi.org/project/botocore/
 BuildRequires:	python3-dateutil >= 2.1
-BuildRequires:	python3-dateutil < 3
+BuildRequires:	python3-dateutil < 5
 BuildRequires:	python3-jmespath >= 0.7.1
 BuildRequires:	python3-jmespath < 2
 BuildRequires:	python3-modules >= 1:3.10
