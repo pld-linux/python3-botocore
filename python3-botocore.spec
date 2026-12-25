@@ -8,7 +8,7 @@ Summary:	Low-level, data-driven core of boto 3
 Summary(pl.UTF-8):	Niskopoziomowy, oparty na danych rdzeń boto 3
 Name:		python3-botocore
 Version:	1.45.8
-Release:	1
+Release:	2
 License:	Apache v2.0
 Group:		Libraries/Python
 #Source0Download: https://pypi.org/simple/botocore/
@@ -25,6 +25,7 @@ BuildRequires:	python3-setuptools
 BuildRequires:	python3-urllib3 >= 1.25.4
 BuildRequires:	python3-urllib3 < 3
 %if %{with tests}
+BuildRequires:	pydoc3
 BuildRequires:	python3-jsonschema >= 2.5.1
 BuildRequires:	python3-pytest >= 7.1.2
 %endif
@@ -75,7 +76,7 @@ Dokumentacja API modułu Pythona botocore.
 SKIP="TestDoesNotLeakMemory"
 %ifnarch %{x8664} x32 aarch64
 # these fail with 32-bit time_t
-SKIP="$SKIP or test_parse_epoch_beyond_2038 or test_parse_epoch_negative_time"
+SKIP="$SKIP or test_parse_epoch_beyond_2038 or test_parse_epoch_negative_time or test_sso_refreshes_source_credentials"
 %endif
 # integration tests require some S3 credentials
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
